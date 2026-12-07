@@ -1,0 +1,26 @@
+{
+ "model": "NAML (IJCAI'19)",
+ "veracity_filter": false,
+ "train_drops_fake_targets": false,
+ "newsrec_eval": {
+  "group_auc": 0.8715,
+  "mean_mrr": 0.2638,
+  "ndcg@5": 0.2665,
+  "ndcg@10": 0.3336
+ },
+ "test": {
+  "HR@5": 0.4402,
+  "MRR@5": 0.2433,
+  "NDCG@5": 0.2919,
+  "RT@5": 0.563,
+  "HR@10": 0.6535,
+  "MRR@10": 0.2719,
+  "NDCG@10": 0.361,
+  "RT@10": 0.5441,
+  "HR@20": 0.8471,
+  "MRR@20": 0.2858,
+  "NDCG@20": 0.4105,
+  "RT@20": 0.5277,
+  "n": 811
+ }
+}

@@ -1,0 +1,15 @@
+# torch 는 Dockerfile 에서 CPU 휠로 따로 설치한다 (여기 넣으면 CUDA 판이 받아진다)
+tensorflow-cpu==2.18.1
+tf-keras==2.18.0
+numpy==1.26.4
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+# recommenders 원본이 import 하는 것들 — 로컬 PC엔 anaconda로 이미 깔려 있어 안 보이지만
+# 컨테이너에는 없어서 NRMS/NAML 로드가 ModuleNotFoundError 로 죽는다.
+#   deeprec_utils      -> sklearn.metrics, yaml
+#   datasets/download_utils -> requests, tqdm, retrying
+scikit-learn==1.5.2
+PyYAML==6.0.2
+requests==2.32.3
+tqdm==4.67.1
+retrying==1.3.4

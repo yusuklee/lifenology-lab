@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIFENOLOGY LAB</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="home" id="btn-home" title="Home">◈</button>
+  <div class="brand">LIFENOLOGY <b>LAB</b></div>
+
+  <nav class="modeltabs" id="model-tabs"></nav>
+
+  <div class="searchbox">
+    <input id="search" type="search" placeholder="Search by keyword" autocomplete="off">
+    <button id="btn-search">⌕</button>
+  </div>
+  <div class="userwrap">
+    <button class="userbtn" id="btn-user">
+      <span class="uavatar" id="u-avatar"></span>
+      <span class="uname" id="u-name">—</span>
+      <span class="ucaret">▾</span>
+    </button>
+
+    <div class="userpop hidden" id="user-pop">
+      <div class="pop-head">
+        <select id="sel-user" class="userpick"></select>
+        <p class="upersona" id="u-persona"></p>
+      </div>
+      <div class="pop-kpis">
+        <article class="kpi">
+          <h4>THIS WEEK</h4>
+          <div class="kpi-body" id="kpi-weekly"></div>
+        </article>
+        <article class="kpi">
+          <h4>ALL TIME</h4>
+          <div class="kpi-body" id="kpi-overall"></div>
+        </article>
+        <article class="kpi accent">
+          <h4>IN THIS FEED</h4>
+          <div class="kpi-body" id="kpi-feed"></div>
+        </article>
+      </div>
+    </div>
+  </div>
+  <button class="logout">log out</button>
+</header>
+
+<!-- ── 메인 피드 ─────────────────────────────────────────── -->
+<main id="view-feed" class="wrap">
+
+
+  <div class="rowhead">
+    <h2>Recommend</h2>
+    <div class="legend">
+      <span class="l-real"><i></i>REAL</span>
+      <span class="l-fake"><i></i>FAKE</span>
+    </div>
+  </div>
+  <ul id="feed-list" class="cards"></ul>
+
+  <div class="rowhead">
+    <h2>Recently read</h2>
+  </div>
+  <ul id="history-list" class="cards mini"></ul>
+</main>
+
+<!-- ── 기사 상세 ─────────────────────────────────────────── -->
+<main id="view-article" class="wrap hidden">
+  <button class="back" id="btn-back">← Back</button>
+
+  <article class="reader">
+    <div id="art-hero" class="hero"></div>
+    <div class="reader-inner">
+      <div class="art-meta"><span id="art-date"></span></div>
+      <h1 id="art-title"></h1>
+
+      <!-- 판정: 원형 링 게이지 -->
+      <div class="verdict" id="verdict"></div>
+
+      <div id="art-body" class="art-body"></div>
+      <div id="art-keywords" class="keywords"></div>
+    </div>
+  </article>
+
+  <!-- 관련 기사: 하단 가로 캐러셀 -->
+  <div class="rowhead">
+    <h2>Explore related articles</h2>
+    <div class="legend">
+      <span class="l-real"><i></i>REAL</span>
+      <span class="l-fake"><i></i>FAKE</span>
+    </div>
+  </div>
+  <ul id="related-list" class="rail"></ul>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

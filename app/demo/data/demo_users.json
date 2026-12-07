@@ -1,0 +1,18 @@
+[
+ {
+  "user_id": "demo1",
+  "display": "User 1",
+  "persona": "reads mostly FAKE news",
+  "fake_ratio": 1.0,
+  "history_len": 40,
+  "main_topic": "있다 · 따르면 · 병원"
+ },
+ {
+  "user_id": "demo2",
+  "display": "User 2",
+  "persona": "reads mostly REAL news",
+  "fake_ratio": 0.275,
+  "history_len": 40,
+  "main_topic": "급여 · 중증 · 치료"
+ }
+]

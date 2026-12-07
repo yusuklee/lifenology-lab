@@ -1,0 +1,26 @@
+{
+ "model": "NRMS (EMNLP'19)",
+ "veracity_filter": false,
+ "train_drops_fake_targets": false,
+ "newsrec_eval": {
+  "group_auc": 0.8485,
+  "mean_mrr": 0.2388,
+  "ndcg@5": 0.2369,
+  "ndcg@10": 0.3003
+ },
+ "test": {
+  "HR@5": 0.4069,
+  "MRR@5": 0.2241,
+  "NDCG@5": 0.2692,
+  "RT@5": 0.5741,
+  "HR@10": 0.5906,
+  "MRR@10": 0.248,
+  "NDCG@10": 0.328,
+  "RT@10": 0.5502,
+  "HR@20": 0.7805,
+  "MRR@20": 0.2616,
+  "NDCG@20": 0.3766,
+  "RT@20": 0.5387,
+  "n": 811
+ }
+}

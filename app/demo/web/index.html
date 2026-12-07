@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIFENOLOGY LAB — 모델 비교</title>
+<link rel="stylesheet" href="/static/styles.css">
+<style>
+/* 비교 화면 전용 — styles.css 는 건드리지 않고 여기서만 얹는다 */
+.cmp-wrap{max-width:1560px; margin:0 auto; padding:22px 24px 60px; animation:fade .22s ease}
+
+.cmp-bar{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px}
+.cmp-bar .cap{font-size:11px; font-weight:800; letter-spacing:.16em; color:var(--muted)}
+.cmp-bar label{font-size:10px; font-weight:800; letter-spacing:.12em; color:var(--muted)}
+.cmp-bar select{
+  padding:7px 26px 7px 11px; border:1px solid var(--line); border-radius:9px;
+  background:#fff; color:var(--ink); font-size:12.5px; font-weight:700; cursor:pointer;
+  appearance:none; -webkit-appearance:none;
+}
+.cmp-bar .spacer{margin-left:auto}
+
+/* 카테고리 칩 */
+.cats{display:flex; gap:8px; flex-wrap:wrap}
+.cats button{
+  border:1px solid var(--line); background:#fff; color:var(--ink-2); cursor:pointer;
+  padding:8px 16px; border-radius:99px; font-size:12.5px; font-weight:700;
+  letter-spacing:-.01em; white-space:nowrap;
+  transition:background .14s, color .14s, border-color .14s;
+}
+.cats button:hover{border-color:#cdd4e0; background:#fbfcfe}
+.cats button.on{background:var(--bg); border-color:var(--bg); color:#fff}
+.cats button .n{margin-left:6px; font-size:10.5px; font-weight:700; color:var(--muted)}
+.cats button.on .n{color:rgba(255,255,255,.6)}
+.cmp-bar a.plain-link{font-size:11.5px; color:var(--real-2); font-weight:700; text-decoration:none}
+.cmp-bar a.plain-link:hover{text-decoration:underline}
+
+/* 좌우 2열 */
+.cmp{display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; margin-bottom:38px}
+
+.col{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); overflow:hidden;
+}
+.col.guard{border-color:#cfe9e5}
+.col.plain{border-color:#f3d9cf}
+
+.col-head{padding:16px 18px 15px; border-bottom:1px solid var(--line-2)}
+.col.guard .col-head{background:linear-gradient(180deg,#f4fbfa,#fff 70%)}
+.col.plain .col-head{background:linear-gradient(180deg,#fef7f4,#fff 70%)}
+
+.tag{
+  display:inline-block; font-size:9px; font-weight:800; letter-spacing:.13em;
+  padding:4px 8px; border-radius:6px; margin-bottom:10px;
+}
+.col.guard .tag{background:var(--real); color:#fff}
+.col.plain .tag{background:var(--fake); color:#fff}
+
+/* 모델 선택 — 상단바에서 각 열 안으로 옮겨 왔다 */
+.mpick{display:flex; gap:7px; flex-wrap:wrap}
+.mpick button{
+  border:1px solid var(--line); background:#fff; color:var(--ink-2); cursor:pointer;
+  padding:8px 14px; border-radius:10px; font-size:13.5px; font-weight:800;
+  line-height:1.15; letter-spacing:-.01em; text-align:left;
+  transition:background .14s, color .14s, border-color .14s;
+}
+.mpick button:hover{border-color:#cdd4e0; background:#fbfcfe}
+.mpick .mt-sub{
+  display:block; font-size:8.5px; font-weight:600; letter-spacing:.07em;
+  color:var(--muted); margin-top:2px;
+}
+.col.plain .mpick button.on{background:var(--fake); border-color:var(--fake); color:#fff}
+.col.guard .mpick button.on{background:var(--real); border-color:var(--real); color:#fff}
+.mpick button.on .mt-sub{color:rgba(255,255,255,.78)}
+
+.col-stat{display:flex; align-items:baseline; gap:9px; margin:16px 0 8px}
+.col-stat b{font-size:34px; font-weight:800; line-height:1; letter-spacing:-.02em}
+.col-stat b.good{color:var(--real)}
+.col-stat b.bad{color:var(--fake)}
+.col-stat span{font-size:10.5px; font-weight:700; letter-spacing:.06em; color:var(--muted)}
+.col-detail{font-size:10.5px; color:var(--muted); margin-top:8px; letter-spacing:.03em}
+
+.col-body{padding:16px 18px 20px}
+.col .cards{margin:0; grid-template-columns:repeat(auto-fill, minmax(168px, 1fr)); gap:13px}
+.col .cards .c-body{padding:10px 12px 12px}
+.col .cards .c-title{font-size:12px; -webkit-line-clamp:3}
+
+.loading{opacity:.45; transition:opacity .15s}
+.kpi h4 .mname{color:var(--ink-2)}
+
+/* 진위 필터가 걸러낸 건수 배너 (TNR 열에만) */
+.shield{
+  display:flex; align-items:center; gap:8px; margin:0 0 13px;
+  padding:10px 12px; border-radius:var(--r-sm);
+  background:var(--real-1); border:1px solid #cfe9e5;
+  font-size:11.5px; font-weight:700; color:var(--real-2); letter-spacing:-.01em;
+  line-height:1.45; word-break:keep-all;
+}
+.shield b{font-weight:800}
+.shield::before{content:"⛊"; font-size:14px; flex:none}
+
+/* 팝오버 안의 초기화 버튼 — 지금 열려 있는 사용자에게만 적용된다 */
+.popreset{
+  width:100%; margin-top:11px; padding:9px 12px;
+  border:1px solid var(--line); border-radius:var(--r-sm); background:#fbfcfe;
+  color:var(--ink-2); font-size:11.5px; font-weight:700; letter-spacing:-.01em;
+  cursor:pointer; transition:background .14s, border-color .14s, color .14s;
+}
+.popreset:hover{background:#fff; border-color:#cdd4e0; color:var(--ink)}
+.popreset:disabled{opacity:.5; cursor:default}
+
+/* ── 반응형 ─────────────────────────────────────────────────
+   좁은 화면에서도 두 열을 유지한다. 세로로 쌓으면 두 모델을 동시에 볼 수 없어
+   이 화면의 목적(같은 상황에서 추천이 어떻게 갈리는가)이 사라지기 때문이다.
+   대신 열 안의 카드를 한 줄로 줄이고 글자·여백을 좁힌다.
+   온라인 전시관 iframe 안에서도 가로 스크롤이 생기지 않아야 한다. */
+html, body{max-width:100%; overflow-x:hidden}
+
+@media (max-width:1080px){
+  .cmp-wrap{padding:16px 14px 40px}
+  .cmp{gap:12px; margin-bottom:28px}
+  .col .cards{grid-template-columns:repeat(auto-fill, minmax(132px, 1fr)); gap:10px}
+  .col-stat b{font-size:28px}
+}
+
+@media (max-width:720px){
+  .topbar{gap:8px; padding:10px 12px 9px}
+  .brand{font-size:11.5px; letter-spacing:.14em}
+  .searchbox{max-width:190px}
+  .cmp-wrap{padding:12px 10px 34px}
+
+  /* 카테고리 칩은 줄바꿈 대신 가로 스와이프 */
+  .cats{flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch;
+        padding-bottom:3px; scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cats button{padding:7px 13px; font-size:12px}
+
+  .cmp{gap:8px}
+  .col-head{padding:12px 11px 11px}
+  .col-body{padding:11px 10px 14px}
+  .col .cards{grid-template-columns:1fr; gap:9px}
+  .col .cards .ph-wrap{aspect-ratio:16/9}
+  .col .cards .c-title{font-size:11.5px; -webkit-line-clamp:2}
+  .col .cards .dot{width:7px; height:7px; top:9px; right:9px}
+
+  .tag{font-size:8px; padding:3px 6px; margin-bottom:8px}
+  .mpick{gap:5px}
+  .mpick button{flex:1; padding:6px 9px; font-size:12px}
+  .col-stat{margin:11px 0 7px}
+  .col-stat b{font-size:26px}
+  .col-stat span{font-size:9px; letter-spacing:.04em}
+  .col-detail{font-size:9.5px; margin-top:6px}
+
+  .userpop{width:min(320px, calc(100vw - 20px))}
+  .rowhead h2{font-size:15px}
+  .cards.mini{grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:9px}
+  .rail li{width:180px}
+}
+
+@media (max-width:430px){
+  .brand, .logout{display:none}          /* 좁은 폭에서는 검색·사용자만 남긴다 */
+  .searchbox{max-width:none}
+  .cmp{gap:6px}
+  .col-head{padding:10px 9px 10px}
+  .col-body{padding:9px 8px 12px}
+  .col-stat b{font-size:22px}
+  .mpick button{padding:5px 6px; font-size:11px}
+  .mpick .mt-sub{display:none}           /* 학회명은 생략 */
+  .cards.mini{grid-template-columns:repeat(2, 1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="home" id="btn-home" href="/" title="메인으로">◈</a>
+  <div class="brand">LIFENOLOGY <b>LAB</b></div>
+
+  <div class="searchbox">
+    <input id="search" type="search" placeholder="Search by keyword" autocomplete="off">
+    <button id="btn-search">⌕</button>
+  </div>
+  <div class="userwrap">
+    <button class="userbtn" id="btn-user">
+      <span class="uavatar" id="u-avatar"></span>
+      <span class="uname" id="u-name">—</span>
+      <span class="ucaret">▾</span>
+    </button>
+
+    <div class="userpop hidden" id="user-pop">
+      <div class="pop-head">
+        <select id="sel-user" class="userpick"></select>
+        <p class="upersona" id="u-persona"></p>
+      </div>
+      <div class="pop-kpis">
+        <article class="kpi">
+          <h4>THIS WEEK</h4>
+          <div class="kpi-body" id="kpi-weekly"></div>
+        </article>
+        <article class="kpi">
+          <h4>THIS MONTH</h4>
+          <div class="kpi-body" id="kpi-monthly"></div>
+        </article>
+        <article class="kpi">
+          <h4>ALL TIME</h4>
+          <div class="kpi-body" id="kpi-overall"></div>
+        </article>
+      </div>
+      <button class="popreset" id="btn-reset">↺ Reset User</button>
+    </div>
+  </div>
+  <button class="logout">log out</button>
+</header>
+
+<div class="cmp-wrap" id="view-cmp">
+
+  <div class="cmp-bar">
+    <div class="cats" id="cats"></div>
+  </div>
+
+  <section class="cmp">
+    <article class="col plain" id="col-L">
+      <div class="col-head">
+        <span class="tag">일반 뉴스추천 (NR)</span>
+        <div class="mpick" id="pick-L"></div>
+        <div class="col-stat"><b id="pct-L">—</b><span>Reliability</span></div>
+        <div class="split" id="bar-L"></div>
+        <div class="col-detail" id="det-L"></div>
+      </div>
+      <div class="col-body"><ul class="cards" id="list-L"></ul></div>
+    </article>
+
+    <article class="col guard" id="col-R">
+      <div class="col-head">
+        <span class="tag">진짜뉴스 추천 (TNR)</span>
+        <div class="mpick" id="pick-R"></div>
+        <div class="col-stat"><b id="pct-R">—</b><span>Reliability</span></div>
+        <div class="split" id="bar-R"></div>
+        <div class="col-detail" id="det-R"></div>
+      </div>
+      <div class="col-body">
+        <p class="shield hidden" id="shield-R"></p>
+        <ul class="cards" id="list-R"></ul>
+        <!-- 왼쪽 열에는 필터가 없으므로 배너도 없다 -->
+      </div>
+    </article>
+  </section>
+
+  <div class="rowhead">
+    <h2>Recently read</h2>
+    <div class="legend">
+      <span class="l-real"><i></i>REAL</span>
+      <span class="l-fake"><i></i>FAKE</span>
+    </div>
+  </div>
+  <ul id="history-list" class="cards mini"></ul>
+</div>
+
+<!-- ── 기사 상세 ─────────────────────────────────────────── -->
+<main id="view-article" class="cmp-wrap hidden">
+  <button class="back" id="btn-back">← 뒤로</button>
+
+  <article class="reader">
+    <div id="art-hero" class="hero"></div>
+    <div class="reader-inner">
+      <div class="art-meta"><span id="art-date"></span></div>
+      <h1 id="art-title"></h1>
+      <div class="verdict" id="verdict"></div>
+      <div id="art-body" class="art-body"></div>
+      <div id="art-keywords" class="keywords"></div>
+    </div>
+  </article>
+
+  <div class="rowhead">
+    <h2>관련 기사 · <span id="rel-name"></span></h2>
+    <div class="legend">
+      <span class="l-real"><i></i>REAL</span>
+      <span class="l-fake"><i></i>FAKE</span>
+    </div>
+  </div>
+  <ul id="rel-list" class="rail"></ul>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/static/compare.js"></script>
+</body>
+</html>
