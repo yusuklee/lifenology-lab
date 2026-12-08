@@ -21,7 +21,7 @@
   <img src="docs/demo.gif" width="860" alt="LIFENOLOGY LAB 데모: 모델 비교 → 모델 바꾸기 → 사용자 열람 구성 → 기사">
 </p>
 
-네이버 뉴스 real 1,000건 + LLM 생성 fake 1,000건 위에서 추천 모델 4종을 갈아 끼운다.
+네이버 뉴스 real 1,000건과 LLM 생성 fake 1,000건으로 추천 모델 4종을 바꿔 가며 비교한다.
 같은 사용자에게 **일반 뉴스추천(NRMS · NAML)** 은 가짜 기사를 그대로 올리고,
 **진짜뉴스 추천(Rec4Mit · HDInt)** 은 가짜로 본 후보를 뒤로 밀어낸다. 그 차이를 숫자와 카드로 보여 준다.
 
@@ -66,7 +66,7 @@ docker run -p 7860:7860 lifenology-lab
 | 사용자 열람 구성 | 기사 |
 |:--:|:--:|
 | ![사용자 열람 구성](docs/screens/user.png) | ![기사 화면](docs/screens/article.png) |
-| <sup>우측 상단 사용자 버튼. 기간별로 읽은 기사의 진짜·가짜 구성, Reset User 로 시연 출발 상태로 복귀</sup> | <sup>VERACITY CHECK 와 본문. 아래로 그 기사를 누른 열의 모델이 추천한 관련 기사가 이어진다</sup> |
+| <sup>우측 상단 사용자 버튼. 기간별로 읽은 기사의 진짜·가짜 구성, Reset User 로 처음 상태로 되돌림</sup> | <sup>VERACITY CHECK 와 본문. 아래로 그 기사를 누른 열의 모델이 추천한 관련 기사가 이어진다</sup> |
 
 > 화면 그림 속 기사 사진은 저작권 때문에 모자이크했다. 실행하면 원래 그림이 보인다.
 
